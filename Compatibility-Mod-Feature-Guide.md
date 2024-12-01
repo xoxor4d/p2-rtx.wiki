@@ -20,6 +20,9 @@
     - `xo_vars_reset_all_options` :: Reset all options (modified by .conf files) to the rtx.conf level  
     - `xo_vars_clear_transitions` :: Clear all ongoing transitions  
 
+  #### Culling:
+    - `xo_cull_toggle_frustum` :: Toggle __No Frustum Culling__ & __Frustum Culling + Force Current Area__ (default Mode of MapSetting -> CULL -> Mode 0 or 2)
+
 <br>
 
 # Guides
