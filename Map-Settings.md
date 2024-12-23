@@ -123,9 +123,14 @@ Use in-game console command `xo_debug_toggle_model_info` to draw model debug vis
 # Map Marker Spawning
 To change or configure map marker spawning for a specific map, open the `map_settings.toml` file in `root/portal2-rtx` and add or edit an existing entry under `[MARKER]`
 
-This can be used to spawn unique marker meshes which can be used to attach unique meshes or lights to.
+This can be used to spawn unique marker meshes which can be used to attach unique meshes or lights to.  
 - This is useful if you want to add additional meshes or lights to a certain spot that has no unique anchors
 - Another idea: Attach a quad mesh to a marker, make it look like water and then spawn that marker wherever you need a puddle
+
+<p></p>
+
+- Use cvar `cl_showPos 1` to see your current position  
+- You can spawn the same marker multiple times
 
 ```toml
 [MARKER]
@@ -137,7 +142,8 @@ This can be used to spawn unique marker meshes which can be used to attach uniqu
 > - `marker:  number of marker mesh (0-99) - can get culled BUT that can be controlled`
 > - `nocull:  number of marker mesh (0-inf.) - never gets culled and spawns on map load (eg: useful for distant lights)`
 
-If your marker is getting culled unexpectedly, you can tweak its visibility by forcing the leaf the marker is in. See: [Tweakable Culling](https://github.com/xoxor4d/p2-rtx/wiki/Map-Settings#tweakable-culling)
+- If your marker is getting culled unexpectedly, you can tweak its visibility by forcing the leaf the marker is in. See: [Tweakable Culling](https://github.com/xoxor4d/p2-rtx/wiki/Map-Settings#tweakable-culling)
+- Use in-game console command `xo_mapsettings_update` to reload the map_settings file
 
 ----
 <br>
