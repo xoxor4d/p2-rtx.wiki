@@ -5,8 +5,8 @@
 - [Making changes to the rtx.conf](https://github.com/xoxor4d/p2-rtx/wiki/Tweakable-Settings#making-changes-to-the-rtxconf) ⚠️
 
 ### Map Settings
-- [Spawning / Animating Lights](https://github.com/xoxor4d/p2-rtx/wiki/Spawning---Animating-Lights-%5BMapSettings%5D)
-  - [Introduction](https://github.com/xoxor4d/p2-rtx/wiki/Spawning---Animating-Lights-%5BMapSettings%5D#introduction)
+- [Spawning / Animating Lights](https://github.com/xoxor4d/p2-rtx/wiki/Map-Settings)
+  - [Introduction](https://github.com/xoxor4d/p2-rtx/wiki/Map-Settings#introduction)
   - [Movement](https://github.com/xoxor4d/p2-rtx/wiki/Spawning---Animating-Lights-%5BMapSettings%5D#movement)
   - [Trigger / Kill](https://github.com/xoxor4d/p2-rtx/wiki/Spawning---Animating-Lights-%5BMapSettings%5D#trigger--kill)
     - [Choreographies](https://github.com/xoxor4d/p2-rtx/wiki/Spawning---Animating-Lights-%5BMapSettings%5D#choreographies)
