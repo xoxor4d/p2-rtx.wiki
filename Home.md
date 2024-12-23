@@ -6,6 +6,15 @@
 
 ### Map Settings
 * [Tweakable Fog](https://github.com/xoxor4d/p2-rtx/wiki/Map-Settings#tweakable-fog)
+* [Tweakable Water UV Scale](https://github.com/xoxor4d/p2-rtx/wiki/Map-Settings#tweakable-water-uv-scale)
+
+<p></p>
+
+* **[Tweakable Culling](https://github.com/xoxor4d/p2-rtx/wiki/Map-Settings#tweakable-culling)**
+  * [Fix light bleed / culled lights](https://github.com/xoxor4d/p2-rtx/wiki/Map-Settings#fix-light-bleed--culled-lights)
+  * [Force Area Visibility](https://github.com/xoxor4d/p2-rtx/wiki/Map-Settings#force-area-visibility)
+
+* [Hide Models](https://github.com/xoxor4d/p2-rtx/wiki/Map-Settings#hide-models)
 
 <p></p>
 
