@@ -141,6 +141,44 @@ This can be used to spawn unique marker meshes which can be used to attach uniqu
 <br>
 <br>
 
+# Remix Config Loading / Transitions
+All parameters are explained in-depth above the `[CONFIGVARS]` section.
+
+#### Load configs on map start
+- Create a _`mapname.conf`_ in `portal2-rtx/map_configs/` and include all the remix variables you want to change when the map with that name loads. This file will be loaded automatically if it exists. Eg. `xyz.conf` will be loaded if map `xyz.bsp` loads.
+- You can load additional config files by adding the map name under `[CONFIGVARS]`
+```toml
+[CONFIGVARS]
+    sp_a1_intro2 = { startup = ["chromatic.conf", "asd.conf"] }
+```
+> - This will first load `sp_a1_intro2.conf` (if it exists) followed by `chromatic.conf` & `asd.conf`
+
+<br>
+
+#### Transitions / Events
+- You can also load config's on certain events like:
+  - Player enters a specified __leaf__ (area of the map)
+  - A specified choreography (`.vcd`) starts to play
+    - Use in-game console cvar `scene_print` to print the start and end of a choreography to the console.
+    - Grab the name of the choreography that should spawn your light (substrings are fine - entire name was `npc/announcer/prehub28.vcd`)
+
+```toml
+[CONFIGVARS]
+    sp_a1_intro2 = { transitions = [
+        { conf = "chromatic_explosion.conf", leafs = [424], mode = 2, ease = 8, duration = 0.5, delay_in = 0.5, delay_out = 0.2 },
+        { conf = "asd.conf", choreo = "prehub28.vcd", mode = 0, ease = 8, duration = 2.5 }
+    ]}
+```
+> 1. `chromatic_explosion.conf` will be loaded with a __0.5s__ delay (`delay_in`) when the player enters leaf number __424__.  
+Setting `mode = 2` will always re-trigger this upon re-entering the leaf. Using `ease = 8` sets the easing mode to __EXPO_OUT__.  
+Having defined `delay_out` with any number greater then __0.0__ will automatically transition back to the original settings after the specified delay.  
+This results in --> __0.5s__ transition to `chromatic_explosion.conf` values, wait __0.2s__ & transition back to the original values.
+> 2. `asd.conf` will be loaded when a choreography that contains `prehub28.vcd` in the name starts playing. It will only trigger once on enter (`mode`) and take __2.5s__ to transition to `asd.conf` values. Not having set `delay_out` results in the values staying until another map is loaded
+
+----
+<br>
+<br>
+
 
 # Spawning / Animating of Lights via the RemixApi
 All parameters are explained in-depth above the `[LIGHTS]` section.
@@ -303,40 +341,6 @@ Creating lights using the remix toolset is not always trivial.
 ----
 <br>
 <br>
-
-# Remix Config Loading / Transitions
-All parameters are explained in-depth above the `[CONFIGVARS]` section.
-
-#### Load configs on map start
-- Create a _`mapname.conf`_ in `portal2-rtx/map_configs/` and include all the remix variables you want to change when the map with that name loads. This file will be loaded automatically if it exists. Eg. `xyz.conf` will be loaded if map `xyz.bsp` loads.
-- You can load additional config files by adding the map name under `[CONFIGVARS]`
-```toml
-[CONFIGVARS]
-    sp_a1_intro2 = { startup = ["chromatic.conf", "asd.conf"] }
-```
-> - This will first load `sp_a1_intro2.conf` (if it exists) followed by `chromatic.conf` & `asd.conf`
-
-<br>
-
-#### Transitions / Events
-- You can also load config's on certain events like:
-  - Player enters a specified __leaf__ (area of the map)
-  - A specified choreography (`.vcd`) starts to play
-    - Use in-game console cvar `scene_print` to print the start and end of a choreography to the console.
-    - Grab the name of the choreography that should spawn your light (substrings are fine - entire name was `npc/announcer/prehub28.vcd`)
-
-```toml
-[CONFIGVARS]
-    sp_a1_intro2 = { transitions = [
-        { conf = "chromatic_explosion.conf", leafs = [424], mode = 2, ease = 8, duration = 0.5, delay_in = 0.5, delay_out = 0.2 },
-        { conf = "asd.conf", choreo = "prehub28.vcd", mode = 0, ease = 8, duration = 2.5 }
-    ]}
-```
-> 1. `chromatic_explosion.conf` will be loaded with a __0.5s__ delay (`delay_in`) when the player enters leaf number __424__.  
-Setting `mode = 2` will always re-trigger this upon re-entering the leaf. Using `ease = 8` sets the easing mode to __EXPO_OUT__.  
-Having defined `delay_out` with any number greater then __0.0__ will automatically transition back to the original settings after the specified delay.  
-This results in --> __0.5s__ transition to `chromatic_explosion.conf` values, wait __0.2s__ & transition back to the original values.
-> 2. `asd.conf` will be loaded when a choreography that contains `prehub28.vcd` in the name starts playing. It will only trigger once on enter (`mode`) and take __2.5s__ to transition to `asd.conf` values. Not having set `delay_out` results in the values staying until another map is loaded
 
 
 
