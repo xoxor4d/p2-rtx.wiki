@@ -120,7 +120,7 @@ Use in-game console command `xo_debug_toggle_model_info` to draw model debug vis
 <br>
 <br>
 
-# Map Markers
+# Map Marker Spawning
 To change or configure map marker spawning for a specific map, open the `map_settings.toml` file in `root/portal2-rtx` and add or edit an existing entry under `[MARKER]`
 
 This can be used to spawn unique marker meshes which can be used to attach unique meshes or lights to.
