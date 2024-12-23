@@ -95,7 +95,7 @@ Creating lights using the remix toolset is not always trivial.
 
 <p></p>
 
-#### Let's start by looking at choreographies:
+#### Choreographies
 - Use in-game console cvar `scene_print` to print the start and end of a choreography to the console.
 - Grab the name of the choreography that should spawn your light (substrings are fine - entire name was `npc/announcer/prehub28.vcd`)
 
@@ -122,7 +122,7 @@ Creating lights using the remix toolset is not always trivial.
 
 <br>
 
-#### The same applies to sounds:
+#### Sounds
 - Use in-game console command `xo_debug_toggle_sound_print` to print info about sounds to the console.
 - You want to look for a unique hash to spawn your light. Make sure that this hash does not appear before you actually want to spawn your light.
 ```toml
