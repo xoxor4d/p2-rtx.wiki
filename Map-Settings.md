@@ -5,6 +5,8 @@
 
 ----
 
+# Spawning / Animating of Lights via the RemixApi
+
 Creating lights using the remix toolset is not always trivial. 
 
 1. Requires _stable_ hashes
