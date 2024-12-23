@@ -134,8 +134,10 @@ This can be used to spawn unique marker meshes which can be used to attach uniqu
         { nocull = 3, position = [-800, 0, 1710] }
     ]
 ```
-> - `marker:  number of marker mesh (0-99) - can get culled BUT that can be controlled` [Tweakable Culling](https://github.com/xoxor4d/p2-rtx/wiki/Map-Settings#tweakable-culling)
+> - `marker:  number of marker mesh (0-99) - can get culled BUT that can be controlled`
 > - `nocull:  number of marker mesh (0-inf.) - never gets culled and spawns on map load (eg: useful for distant lights)`
+
+If your marker is getting culled unexpectedly, you can tweak its visibility by forcing the leaf the marker is in. See: [Tweakable Culling](https://github.com/xoxor4d/p2-rtx/wiki/Map-Settings#tweakable-culling)
 
 ----
 <br>
