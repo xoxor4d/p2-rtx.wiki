@@ -3,8 +3,6 @@
 - A. Commandline Arguments:  
 
   - `-xo_disable_map_conf` :: disable loading of map specific `.conf` files (remix variables)  
-  - ~~`-xo_disable_all_culling` :: disables culling completely (same as enabling `r_novis`)~~ 
-  - `-xo_disable_lod_forcing` :: do not force LOD's to 0
 
 <br>
 
@@ -12,8 +10,11 @@
 
   #### Map Settings:
     - `xo_debug_toggle_node_vis` :: Toggle debug visualization of bsp leafs using the remix API  
-    - `xo_debug_toggle_rayportal_info` :: Toggle debug info for portal pairs spawned via map settings  
+    - `xo_debug_toggle_rayportal_info` :: Toggle debug info for portal pairs spawned via mapsettings  
+    - `xo_debug_toggle_sound_print` :: Toggle debug info about played sounds (lights :: mapsettings)  
+    - `xo_debug_toggle_model_info` :: Toggle model debug visualization (hidemodel :: mapsettings)  
     - `xo_mapsettings_update` :: Reload the map_settings.toml file + map.conf    
+    - `xo_gamesettings_update` :: Reload the game_settings.toml file 
    
   #### Remix Variables:
     - `xo_vars_parse_options` :: Re-parse the rtx.conf and resets everything (incl. runtime settings)  
