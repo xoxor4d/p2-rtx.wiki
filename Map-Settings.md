@@ -4,6 +4,8 @@
 > Please always refer to the comments in the `map_settings.toml` file. It will always reflect the latest functionality.
 
 ----
+<br>
+<br>
 
 # Tweakable Fog
 - To change or configure fog for a specific map, open the `map_settings.toml` file in `root/portal2-rtx` and add or edit an existing entry under `[FOG]`
@@ -21,11 +23,28 @@
 
 You can further tweak fog visuals by modifying remix runtime settings. This can also be done per map under the [`[CONFIGVARS]`](https://github.com/xoxor4d/p2-rtx/wiki/Map-Settings#per-map-config-loading) section.
 
+----
+
 <br>
+<br>
+
+# Tweakable Water UV Scale
+- To change or configure water scale for a specific map, open the `map_settings.toml` file in `root/portal2-rtx` and add or edit an existing entry under `[WATER]`
+
+```toml
+[WATER]
+    sp_a1_wakeup = 5.0
+    sp_a2_column_blocker = 2.0
+```
+> - eg. this decreases the water scale on `sp_a1_wakeup` by a factor of 5 (increases tiling)
+> - Values below __1.0__ will scale up the water UV's, thus increase tiling
+
+----
 <br>
 <br>
 
 # Spawning / Animating of Lights via the RemixApi
+All parameters are explained in-depth above the `[LIGHTS]` section.
 
 Creating lights using the remix toolset is not always trivial. 
 
@@ -182,11 +201,12 @@ Creating lights using the remix toolset is not always trivial.
 > - Spawns the light when sound `playonce\level\animation_sfx\vault_door_open.wav` starts playing
 > - This moves and rotates the light in a circular way. `direction` is a unit vector and will be normalized for use in code.
 
-<br>
+----
 <br>
 <br>
 
 # Remix Config Loading / Transitions
+All parameters are explained in-depth above the `[CONFIGVARS]` section.
 
 #### Load configs on map start
 - Create a _`mapname.conf`_ in `portal2-rtx/map_configs/` and include all the remix variables you want to change when the map with that name loads. This file will be loaded automatically if it exists. Eg. `xyz.conf` will be loaded if map `xyz.bsp` loads.
@@ -218,4 +238,6 @@ Setting `mode = 2` will always re-trigger this upon re-entering the leaf. Using 
 Having defined `delay_out` with any number greater then __0.0__ will automatically transition back to the original settings after the specified delay.  
 This results in --> __0.5s__ transition to `chromatic_explosion.conf` values, wait __0.2s__ & transition back to the original values.
 > 2. `asd.conf` will be loaded when a choreography that contains `prehub28.vcd` in the name starts playing. It will only trigger once on enter (`mode`) and take __2.5s__ to transition to `asd.conf` values. Not having set `delay_out` results in the values staying until another map is loaded
+
+
 
