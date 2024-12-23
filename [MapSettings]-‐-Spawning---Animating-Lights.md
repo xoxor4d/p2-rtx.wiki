@@ -13,7 +13,7 @@ Creating lights using the remix toolset is not always trivial.
 
 <br>
 
-## Introduction:
+## Introduction
 - To create lights via the compatibility mod, open the `map_settings.toml` file in `root/portal2-rtx`
 - Add your map as a new entry:
 ```toml
@@ -69,7 +69,7 @@ Creating lights using the remix toolset is not always trivial.
 
 <br>
 
-## Movement:
+## Movement
 ```toml
     sp_a1_intro2 = [
             { points = [
@@ -89,7 +89,7 @@ Creating lights using the remix toolset is not always trivial.
 
 <br>
 
-## Trigger / Kill:
+## Trigger / Kill
 - Lights can be spawned on events like a starting choreography (`.vcd`) or when sounds start to play
 - Choosing a fitting event can be a little tricky. 
 
@@ -143,7 +143,7 @@ Creating lights using the remix toolset is not always trivial.
 
 <br>
 
-## Light Shaping:
+## Light Shaping
 - The system only supports sphere lights currently. Sphere lights can be shaped to form spotlights. 
 - Anything below `degrees = 180.0` will enable light shaping.
 ```toml
