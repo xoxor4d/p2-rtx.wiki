@@ -1,3 +1,10 @@
+
+> [!NOTE]
+> I'll try to keep this wiki updated. This wiki does not cover each and every subsetting.  
+> Please always refer to the comments in the `map_settings.toml` file. It will always reflect the latest functionality.
+
+----
+
 Creating lights using the remix toolset is not always trivial. 
 
 1. Requires _stable_ hashes
@@ -6,9 +13,9 @@ Creating lights using the remix toolset is not always trivial.
 
 <br>
 
-## [LIGHTS] Section in Map Settings:
-- to create lights via the compatibility mod, open the `map_settings.toml` file in `root/portal2-rtx`
-- add your map as a new entry:
+## Introduction:
+- To create lights via the compatibility mod, open the `map_settings.toml` file in `root/portal2-rtx`
+- Add your map as a new entry:
 ```toml
     sp_a1_intro2 = [
            # lights
@@ -17,7 +24,7 @@ Creating lights using the remix toolset is not always trivial.
 
 <br>
 
-- to define a single, static light that spawns when the map loads and persist until the next map loads:
+- To define a single, static light that spawns when the map loads and persist until the next map loads:
 ```toml
     sp_a1_intro2 = [
             { points = [
@@ -25,10 +32,11 @@ Creating lights using the remix toolset is not always trivial.
             ]}
         ]
 ```
+> - `scalar` scales the over-all radiance
 
 <br>
 
-- if you want to animate the lights properties:
+- If you want to animate the lights properties:
 ```toml
     sp_a1_intro2 = [
             { points = [
@@ -44,3 +52,109 @@ Creating lights using the remix toolset is not always trivial.
 ```
 > - The light gets brighter and will become fully red after 2 seconds.
 > - It will immediately switch back to it's initial state and re-start the loop (`loop = 1`)
+
+<br>
+
+- If you want a smooth and closed loop:
+```toml
+    sp_a1_intro2 = [
+            { points = [
+                { ... },
+                { ... , timepoint = 2 }, 
+            ], loop = 1, loop_smoothing = 1 } # add loop_smoothing = 1
+        ]
+```
+> - This will make the light smoothly transition back to it's initial state after becoming fully red
+> - Note that this will add an additional segment. The complete loop time will still be 2 seconds meaning that the first transition gets quicker
+
+<br>
+
+## Movement:
+```toml
+    sp_a1_intro2 = [
+            { points = [
+                { position = [0.0, 0.0, 0.0],    radiance = [50.0, 50.0, 50.0], radius = 5.0, smoothness = 1.0 },
+                { position = [-50.0, 0.0, 50.0], radiance = [50.0, 0.0, 50.0],  radius = 4.0, smoothness = 1.0 },
+                { position = [0.0, 0.0, 100.0],  radiance = [50.0, 50.0, 0.0],  radius = 3.0, smoothness = 1.0, timepoint = 5.0 },
+                { position = [50.0, 0.0, 50.0],  radiance = [0.0, 50.0, 50.0],  radius = 4.0, smoothness = 0.0, timepoint = 6.0 },
+            ], loop = 1, loop_smoothing = 0 }
+        ]
+```
+> - This moves the light along a smooth cubic spline until point 3 is reached. The segment from _pt3 to pt4_ will be linear because `smoothness` is set to `0`
+> - The 1st segment (_pt1 to pt2_) will take 2.5 seconds and the 2nd segment (_pt2 to pt3_) will also take 2.5 seconds
+> - Durations will be automatically calculated for points with no defined timepoints. There are 2 segments until point 3 that defines a timepoint,  
+> so 5s / 2 segments = 2.5 seconds --> Point 3 will be reached after a total duration of 5 seconds
+> - Point 4 will then be reached after another second, thus reaching it after a total of 6 seconds
+> - Note that this only applies when `loop_smoothing` is set to `0`. Setting it to true evenly reduces __all__ timepoints so that the complete loop finishes in the time specified by the last point (6 seconds in this case)
+
+<br>
+
+## Trigger / Kill:
+- Lights can be spawned on events like a starting choreography (`.vcd`) or when sounds start to play
+- Choosing a fitting event can be a little tricky. 
+
+<p></p>
+
+#### Let's start by looking at choreographies:
+- Use in-game console cvar `scene_print` to print the start and end of a choreography to the console.
+- Grab the name of the choreography that should spawn your light (substrings are fine - entire name was `npc/announcer/prehub28.vcd`)
+
+```toml
+    sp_a1_intro2 = [
+            { trigger = { choreo = "prehub27.vcd", delay = 1.5 }, points = [
+                { ... },
+                { ... , timepoint = 5.0 },
+            ], run_once = 1 },
+        ]
+```
+> - This will spawn the light 1.5 seconds after `npc/announcer/prehub27.vcd` starts playing.
+> - `run_once = 1` will automatically destroy the light after it reached it's end point after 5 seconds (this requires at least 2 points)
+
+```toml
+    sp_a1_intro2 = [
+            { trigger = { choreo = "prehub27.vcd" }, kill = { choreo = "prehub28.vcd" }, points = [
+                { ... },
+                { ... , timepoint = 2.0 },
+            ], loop = 1 }, # loop
+        ]
+```
+> - This will spawn the light when `prehub27.vcd` starts and loop until it gets destroyed by the start of `prehub28.vcd`
+
+<br>
+
+#### The same applies to sounds:
+- Use in-game console command `xo_debug_toggle_sound_print` to print info about sounds to the console.
+- You want to look for a unique hash to spawn your light. Make sure that this hash does not appear before you actually want to spawn your light.
+```toml
+    sp_a3_01 = [
+            { trigger = { sound = 0x7803b2f2, delay = 0.5 }, points = [
+                { ... },
+            ], loop = 1 }
+        ]
+```
+> - console output: `# HASH: ( 0x7803b2f2 ) -- world\light_power_on_01.wav -- delay: 0.00 -- vol: 1.00 -- origin: [5392.00000 4616.00000 -432.00000]`
+> - Spawns the light after `world\light_power_on_01.wav` play's at `5392.0 4616.0 -432.0` and loops until a new map is loaded
+
+<br>
+
+- Destroying a light via sound is analogous to destroying it via choreography.
+- You can spawn a light using a choreo and destroy it via sound or vice-versa
+- If you _only_ define `kill`, the light will spawn on map load and be alive until the kill event triggers
+
+<br>
+
+## Light Shaping:
+- The system only supports sphere lights currently. Sphere lights can be shaped to form spotlights. 
+- Anything below `degrees = 180.0` will enable light shaping.
+```toml
+    sp_a3_01 = [
+            { trigger = { sound = 0x431b8441, delay = 0.0 }, kill = { sound = 0x7803b2f2, delay = 0.0 }, points = [
+                { position = [5155.0, 4120.0, -600.0], radiance = [500.0, 200.0, 50.0],  radius = 0.0, smoothness = 1.0, degrees = 20.0, direction = [0, -0.75, 0.25]  },
+                { position = [5155.0, 4105.0, -580.0], radiance = [10000.0, 6000.0, 3000.0], scalar = 800.0, radius = 0.05, smoothness = 1.0, degrees = 33.0, direction = [0, 0, 1], softness = 0.005, exponent = 0.0, timepoint = 0.6  },
+                { position = [5155.0, 4105.0, -600.0], radiance = [10000.0, 6000.0, 3000.0], scalar = 800.0, radius = 0.05, smoothness = 1.0, degrees = 33.0, direction = [0,  1,  0], softness = 0.005, exponent = 0.0, timepoint = 1.6 },
+                { radiance = [500.0, 200.0, 50.0],  radius = 0.0, smoothness = 1.0, degrees = 20.0, direction = [0,  0, -1], timepoint = 2.6 },
+            ], run_once = 0, loop = 1, loop_smoothing = 0 },
+        ]
+```
+> - Spawns the light when sound `playonce\level\animation_sfx\vault_door_open.wav` starts playing
+> - This moves and rotates the light in a circular way. `direction` is a unit vector and will be normalized for use in code.
