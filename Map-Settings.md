@@ -180,7 +180,7 @@ Creating lights using the remix toolset is not always trivial.
 
 <br>
 
-You can further tweak how the fog looks by modifying remix runtime settings. This can also be done per map by utilizing the (`CONFIGVARS`)[#configvars] section.
+You can further tweak fog visuals by modifying remix runtime settings. This can also be done per map under the [`[CONFIGVARS]`](https://github.com/xoxor4d/p2-rtx/wiki/Map-Settings#per-map-config-loading) section.
 
 <br>
 <br>
