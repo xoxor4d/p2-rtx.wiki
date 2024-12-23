@@ -17,8 +17,9 @@ Creating lights using the remix toolset is not always trivial.
 
 ## Introduction
 - To create lights via the compatibility mod, open the `map_settings.toml` file in `root/portal2-rtx`
-- Add your map as a new entry:
+- Add your map as a new entry under `[LIGHTS]`:
 ```toml
+[LIGHTS]
     sp_a1_intro2 = [
            # lights
         ]
@@ -161,8 +162,27 @@ Creating lights using the remix toolset is not always trivial.
 > - Spawns the light when sound `playonce\level\animation_sfx\vault_door_open.wav` starts playing
 > - This moves and rotates the light in a circular way. `direction` is a unit vector and will be normalized for use in code.
 
-# Test
-asd
+<br>
+<br>
 
-## Introduction
-asd2
+# Tweakable Fog
+
+- To change or configure fog for a specific map, open the `map_settings.toml` file in `root/portal2-rtx` and add or edit an existing entry under `[FOG]`
+
+```toml
+[FOG]
+    sp_a1_intro1 = { distance = 150000, color = [180, 160, 120] }
+    sp_a1_intro2 = { distance = 20000, color = [250, 250, 250] }
+```
+
+> - `distance:  larger distance == less fog`  
+> - `color:     R G B (0-255) transmission`
+
+<br>
+
+You can further tweak how the fog looks by modifying remix runtime settings. This can also be done per map by utilizing the (`CONFIGVARS`)[#configvars] section.
+
+<br>
+<br>
+
+# Per map config loading
