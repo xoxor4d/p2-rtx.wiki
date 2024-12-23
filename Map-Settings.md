@@ -5,6 +5,27 @@
 
 ----
 
+# Tweakable Fog
+
+- To change or configure fog for a specific map, open the `map_settings.toml` file in `root/portal2-rtx` and add or edit an existing entry under `[FOG]`
+
+```toml
+[FOG]
+    sp_a1_intro1 = { distance = 150000, color = [180, 160, 120] }
+    sp_a1_intro2 = { distance = 20000, color = [250, 250, 250] }
+```
+
+> - `distance:  larger distance == less fog`  
+> - `color:     R G B (0-255) transmission`
+
+<br>
+
+You can further tweak fog visuals by modifying remix runtime settings. This can also be done per map under the [`[CONFIGVARS]`](https://github.com/xoxor4d/p2-rtx/wiki/Map-Settings#per-map-config-loading) section.
+
+<br>
+<br>
+<br>
+
 # Spawning / Animating of Lights via the RemixApi
 
 Creating lights using the remix toolset is not always trivial. 
@@ -164,25 +185,7 @@ Creating lights using the remix toolset is not always trivial.
 
 <br>
 <br>
-
-# Tweakable Fog
-
-- To change or configure fog for a specific map, open the `map_settings.toml` file in `root/portal2-rtx` and add or edit an existing entry under `[FOG]`
-
-```toml
-[FOG]
-    sp_a1_intro1 = { distance = 150000, color = [180, 160, 120] }
-    sp_a1_intro2 = { distance = 20000, color = [250, 250, 250] }
-```
-
-> - `distance:  larger distance == less fog`  
-> - `color:     R G B (0-255) transmission`
-
-<br>
-
-You can further tweak fog visuals by modifying remix runtime settings. This can also be done per map under the [`[CONFIGVARS]`](https://github.com/xoxor4d/p2-rtx/wiki/Map-Settings#per-map-config-loading) section.
-
-<br>
 <br>
 
 # Per map config loading
+asd
