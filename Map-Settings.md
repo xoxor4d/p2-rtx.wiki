@@ -8,7 +8,7 @@
 <br>
 
 # Tweakable Fog
-- To change or configure fog for a specific map, open the `map_settings.toml` file in `root/portal2-rtx` and add or edit an existing entry under `[FOG]`
+To change or configure fog for a specific map, open the `map_settings.toml` file in `root/portal2-rtx` and add or edit an existing entry under `[FOG]`
 
 ```toml
 [FOG]
@@ -29,7 +29,7 @@ You can further tweak fog visuals by modifying remix runtime settings. This can 
 <br>
 
 # Tweakable Water UV Scale
-- To change or configure water scale for a specific map, open the `map_settings.toml` file in `root/portal2-rtx` and add or edit an existing entry under `[WATER]`
+To change or configure water scale for a specific map, open the `map_settings.toml` file in `root/portal2-rtx` and add or edit an existing entry under `[WATER]`
 
 ```toml
 [WATER]
@@ -42,6 +42,63 @@ You can further tweak fog visuals by modifying remix runtime settings. This can 
 ----
 <br>
 <br>
+
+
+
+# Tweakable Culling
+To make culling related changes for a specific map, open the `map_settings.toml` file in `root/portal2-rtx` and add or edit an existing entry under `[CULL]`
+
+We need some form of culling in this game to improve the performance. The current system forces visibility for everything inside the current area. Everything outside the player area can get culled by frustum culling (and other game mechanics). This will lead so some issues in a fully pathtraced game.  
+
+There will be: 
+- light bleed
+- lights turning off due to culling
+- missing objects when looking through portals (really rare)
+
+<br>
+
+### Fix light bleed / culled lights
+- Go to the spot where you can see the results of culling and use cvar `r_lockPvs 1` to lock culling updates
+- Use cmd `xo_debug_toggle_node_vis`
+- Note the current area you are in (eg. __4__)
+- Move into the leaf (green cube) that is getting culled (eg. __55__ & __712__)
+- Add or edit the __area__ entry (__4__) and add all the leafs (green cubes) you want to force to __leafs__ 
+
+```toml
+[CULL]
+    sp_a1_intro2 = [
+        { area = 4, leafs = [55, 712] },
+    ]
+```
+> This will force render everything inside leaf __55__ & __712__ whenever the player is in area __4__
+
+- Use cmd `xo_mapsettings_update` to reload the map_settings file to see the changes
+- You might need to enter a new area for it to update
+- Disable `r_lockPvs` 
+
+<br>
+
+## Force Area Visibility 
+There are a few other parameters that you can use. You can even hide areas if the auto-culling system fails:
+```toml
+[CULL]
+    sp_a4_laser_platform = [
+        { area = 1, areas = [6], cull = 0 },
+        { area = 2, hide_leafs = [89, 99], hide_areas = [
+            { areas = [3], N_leafs = [55, 100] }
+        ]},
+```
+> 1. Area 1 has `cull = 0` which will disable all frustum culling when the player is inside this area. It also forces everything inside area __6__ to be visible.
+> 2. This hides leaf __89__ & __99__ when the player is inside area __2__.  
+It also hides everything inside area __3__ when the player is __NOT__ inside leaf __55__ OR __100__. This can be useful if:
+> - Player is in area __2__ and area __3__ is rendered even tho it's only visible from the above mentioned leafs. 
+
+All parameters are explained in-depth above the `[CULL]` section.  
+
+----
+<br>
+<br>
+
 
 # Spawning / Animating of Lights via the RemixApi
 All parameters are explained in-depth above the `[LIGHTS]` section.
