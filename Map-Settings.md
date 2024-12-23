@@ -24,7 +24,6 @@ To change or configure fog for a specific map, open the `map_settings.toml` file
 You can further tweak fog visuals by modifying remix runtime settings. This can also be done per map under the [`[CONFIGVARS]`](https://github.com/xoxor4d/p2-rtx/wiki/Map-Settings#per-map-config-loading) section.
 
 ----
-
 <br>
 <br>
 
@@ -94,6 +93,28 @@ It also hides everything inside area __3__ when the player is __NOT__ inside lea
 > - Player is in area __2__ and area __3__ is rendered even tho it's only visible from the above mentioned leafs. 
 
 All parameters are explained in-depth above the `[CULL]` section.  
+
+----
+<br>
+<br>
+
+# Hide Models
+To change or configure model hiding for a specific map, open the `map_settings.toml` file in `root/portal2-rtx` and add or edit an existing entry under `[HIDEMODEL]`
+
+This can be used to hide models. Eg. when a certain model is used a lot, it can make sense to hide them and manually re-add the models by adding them as references to [Map Markers](#map-markers) via the remix toolkit. This will help with CPU Bottlenecks on larger maps.
+
+```toml
+[HIDEMODEL]
+    sp_a4_finale2 = { name = [
+            "tube", "arm"
+        ], radius = [
+            896.805298, #models/a4_destruction/arm_ext_halfres_rows_4x1.mdl
+        ]}
+```
+> - `name:    hides every model containing the specified substring`  
+> - `radius:  hides every model with this radius (checking for radii is generally faster and the preferred way to filter models)`
+
+Use in-game console command `xo_debug_toggle_model_info` to draw model debug visualizations (name, pos, radius).
 
 ----
 <br>
