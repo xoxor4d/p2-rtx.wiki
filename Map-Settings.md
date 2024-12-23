@@ -187,5 +187,5 @@ Creating lights using the remix toolset is not always trivial.
 <br>
 <br>
 
-# Per map config loading
+# Remix Config Loading
 asd
