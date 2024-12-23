@@ -120,6 +120,27 @@ Use in-game console command `xo_debug_toggle_model_info` to draw model debug vis
 <br>
 <br>
 
+# Map Markers
+To change or configure map marker spawning for a specific map, open the `map_settings.toml` file in `root/portal2-rtx` and add or edit an existing entry under `[MARKER]`
+
+This can be used to spawn unique marker meshes which can be used to attach unique meshes or lights to.
+- This is useful if you want to add additional meshes or lights to a certain spot that has no unique anchors
+- Another idea: Attach a quad mesh to a marker, make it look like water and then spawn that marker wherever you need a puddle
+
+```toml
+[MARKER]
+    sp_a1_intro3 = [
+        { marker = 7, position = [-500, -500, 1150] },
+        { nocull = 3, position = [-800, 0, 1710] }
+    ]
+```
+> - `marker:  number of marker mesh (0-99) - can get culled BUT that can be controlled` [Tweakable Culling](https://github.com/xoxor4d/p2-rtx/wiki/Map-Settings#tweakable-culling)
+> - `nocull:  number of marker mesh (0-inf.) - never gets culled and spawns on map load (eg: useful for distant lights)`
+
+----
+<br>
+<br>
+
 
 # Spawning / Animating of Lights via the RemixApi
 All parameters are explained in-depth above the `[LIGHTS]` section.
